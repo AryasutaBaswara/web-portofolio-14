@@ -1,101 +1,155 @@
 import Image from "next/image";
+import Lanyard from "./components/Lanyard/Lanyard";
+import SplashCursor from "./components/SplashCursor/SplashCursor";
+import Squares from "./components/Squares/Squares";
+import AnimatedContent from "./components/AnimatedContent/AnimatedContent";
+import RotatingText from "./components/RotatingText/RotatingText";
+import SplitText from "./components/SplitText/SplitText";
+import BlurText from "./components/BlurText/BlurText";
+import ElectricBorder from "./components/ElectricBorder/ElectricBorder";
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+  return;
+  <div className="min-h-screen overflow-x-hidden bg-black">
+    <SplashCursor />
+    <div className="absolute top-0 left-0 right-0 bottom-0 w-full h-full">
+      <Squares
+        speed={0.5}
+        squareSize={40}
+        direction="diagonal" // up, down, left, right, diagonal
+        borderColor="rgba(255, 255, 255, 0.1)"
+        hoverFillColor="#222"
+      />
+      <div className="absolute bottom-0 w-full h-80 bg-gradient-to-b from-transparent to-black"></div>
     </div>
-  );
+    <div className="container mx-auto h-screen">
+      <div className="grid grid-cols-12">
+        <div className="col-span-6">
+          <div className="flex items-center h-full">
+            <div className="flex flex-col gap-6">
+              <AnimatedContent
+                distance={150}
+                direction="horizontal"
+                reverse={false}
+                duration={1.2}
+                ease="bounce.out"
+                initialOpacity={0.2}
+                animateOpacity
+                scale={1.1}
+                threshold={0.2}
+                delay={0.3}
+              >
+                <div className="flex items-center gap-2">
+                  <h1 className="text-2xl font-bold">Look For Intern</h1>
+                  <RotatingText
+                    texts={[
+                      "Backend Developer",
+                      "Frontend Developer",
+                      "Fullstack Developer",
+                    ]}
+                    mainClassName="px-2 sm:px-2 md:px-3 bg-orange-400 text-white overflow-hidden py-0.5 sm:py-1 md:py-2 justify-center rounded-lg text-xl font-extrabold inline-flex transition-all"
+                    staggerFrom={"last"}
+                    initial={{ y: "100%" }}
+                    animate={{ y: 0 }}
+                    exit={{ y: "-120%" }}
+                    staggerDuration={0.05}
+                    splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1 md:pb-1"
+                    transition={{
+                      type: "spring",
+                      damping: 30,
+                      stiffness: 400,
+                    }}
+                    rotationInterval={3000}
+                  />
+                </div>
+              </AnimatedContent>
+              <div className="flex flex-col items-start">
+                <SplitText
+                  text="I'm Aryasuta Baswara"
+                  className="text-6xl font-semibold text-start"
+                  delay={50}
+                  duration={0.6}
+                  ease="power3.out"
+                  splitType="chars"
+                  from={{ opacity: 0, y: 40 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                  rootMargin="-100px"
+                  textAlign="start"
+                />
+                <SplitText
+                  text="Student and Developer"
+                  className="text-6xl font-semibold text-start text-orange-400"
+                  delay={100}
+                  duration={0.6}
+                  ease="power3.out"
+                  splitType="chars"
+                  from={{ opacity: 0, y: 40 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                  rootMargin="-100px"
+                  textAlign="start"
+                />
+              </div>
+              <BlurText
+                text="A 5th-semester Computer Science student and aspiring Fullstack Developer, currently working part-time as a Teaching Assistant. Familiar with building web using Golang, PHP, Laravel, and MySQL. Demonstrates adaptability, problem-solving, and teamwork through academic projects and volunteer activities, with strong interest in growing technical and professional skills."
+                delay={150}
+                animateBy="words"
+                direction="top"
+                className="text-xl mb-8"
+              />
+              <div className="flex gap-6">
+                <div className="w-fit group transition-transform duration-500 hover:scale-110">
+                  <ElectricBorder
+                    color="#ff8000"
+                    speed={1}
+                    chaos={0.5}
+                    thickness={2}
+                    style={{ borderRadius: 16 }}
+                  >
+                    <div
+                      className="px-6 py-3 rounded-[16px] transition-colors duration-300
+                 group-hover:bg-orange-500/20 group-hover:cursor-pointer"
+                    >
+                      <a
+                        className="transition-colors duration-300 group-hover:text-white"
+                        href="/CV_AryasustaBaswara.pdf"
+                        download
+                      >
+                        Download CV
+                      </a>
+                    </div>
+                  </ElectricBorder>
+                </div>
+                <div className="w-fit group transition-transform duration-500 hover:scale-115">
+                  <ElectricBorder
+                    color="#008080"
+                    speed={1}
+                    chaos={0.5}
+                    thickness={2}
+                    style={{ borderRadius: 16 }}
+                  >
+                    <div
+                      className="px-6 py-3 rounded-[16px] transition-colors duration-300
+                 group-hover:bg-cyan-500/20 group-hover:cursor-pointer"
+                    >
+                      <a
+                        className="transition-colors duration-300 group-hover:text-white"
+                        href="https://www.linkedin.com/in/aryasuta-baswara-748a82385/"
+                      >
+                        Visit LinkedIn
+                      </a>
+                    </div>
+                  </ElectricBorder>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="col-span-6">
+          <Lanyard position={[0, 0, 12]} gravity={[0, -40, 0]} />
+        </div>
+      </div>
+    </div>
+  </div>;
 }
